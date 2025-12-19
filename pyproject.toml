@@ -1,0 +1,16 @@
+[project]
+name = "production-rag-document-assistant"
+version = "0.1.0"
+description = "Production-grade RAG document assistant built with FastAPI and modern Python tooling"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.125.0",
+    "inngest>=0.5.13",
+    "llama-index-core>=0.14.10",
+    "llama-index-readers-file>=0.5.5",
+    "openai>=2.13.0",
+    "python-dotenv>=1.2.1",
+    "qdrant-client>=1.16.2",
+    "streamlit>=1.52.2",
+    "uvicorn>=0.38.0",
+]
