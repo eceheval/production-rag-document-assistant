@@ -3,14 +3,12 @@
 A production-style Retrieval-Augmented Generation (RAG) application that enables PDF ingestion and question answering using vector search and LLMs.  
 The project focuses on clean architecture, event-driven workflows, and practical RAG fundamentals.
 
----
 
 ## 1. Overview
 
 This project demonstrates an end-to-end RAG pipeline where PDF documents are ingested, chunked, embedded, stored in a vector database, and queried using a language model.  
 It is designed as a reference implementation for production-oriented RAG systems.
 
----
 
 ## 2. Technologies Used
 
@@ -23,7 +21,6 @@ It is designed as a reference implementation for production-oriented RAG systems
 - Docker
 - uv / virtualenv
 
----
 
 ## 3. Features
 
@@ -34,7 +31,6 @@ It is designed as a reference implementation for production-oriented RAG systems
 - Context-aware LLM responses
 - Simple frontend for interaction
 
----
 
 ## 4. Project Workflow
 
@@ -46,7 +42,6 @@ It is designed as a reference implementation for production-oriented RAG systems
 6. Retrieve relevant chunks
 7. Generate an answer using retrieved context
 
----
 
 ## 5. What I Learned
 
@@ -57,7 +52,6 @@ It is designed as a reference implementation for production-oriented RAG systems
 - Integrating LLMs into backend services
 - Structuring production-style AI projects
 
----
 
 ## 6. Possible Improvements
 
@@ -68,50 +62,56 @@ It is designed as a reference implementation for production-oriented RAG systems
 - Evaluation metrics for retrieval quality
 - Docker Compose–based deployment
 
----
 
 ## 7. How to Run
 
 1. Clone the repository
+   
    ```bash
    git clone https://github.com/your-username/production-rag-document-assistant.git
    cd production-rag-document-assistant
 
+
 2.Create and activate a virtual environment
+
    ```bash
    python -m venv .venv
    .\.venv\Scripts\Activate.ps1   
-
+```
 
 3.Install dependencies
+
    ```bash
    uv sync
-
+```
 
 4.Start Qdrant
+
    ```bash
    docker run -d --name qdrantRagDb -p 6333:6333 qdrant/qdrant
-
+```
 
 5.Set environment variables
    ```bash
    OPENAI_API_KEY=your_api_key_here
-
+```
 
 6.Run the backend
    ```bash
    uv run uvicorn main:app --reload
-
+```
 
 7.Run Inngest dev server
    ```bash
    npx inngest-cli@latest dev -u http://127.0.0.1:8000/api/inngest --no-discovery
-
+```
 
 8.Run the frontend
    ```bash
    streamlit run streamlit_app.py
+```
 
-## 7. Results
-![alt text](image.png)
-![alt text](image-1.png)
+## 8. Results
+<img width="980" height="484" alt="image" src="https://github.com/user-attachments/assets/e131e4c1-d3c5-4c57-b81a-882c8d82e1cf" />
+<img width="980" height="481" alt="image" src="https://github.com/user-attachments/assets/28739987-e0de-48b5-ad18-a393dfa115a7" />
+
