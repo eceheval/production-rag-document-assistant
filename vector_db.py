@@ -5,9 +5,10 @@ class QdrantStorage:
     def __init__(self, url: str= "http://localhost:6333", collection: str= "docs", dim: int= 3072):
         self.client = QdrantClient(url=url, timeout=30)
         self.collection = collection
+        self.dim = dim
         if not self.client.collection_exists(self.collection):
             self.client.create_collection(
-                collection_name=self.collection
+                collection_name=self.collection,
                 vectors_config=VectorParams(size=self.dim, distance=Distance.COSINE),
             )
     def upsert(self, ids, vectors, payloads):
