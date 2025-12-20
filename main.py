@@ -42,8 +42,8 @@ async def rag_ingest_pdf(ctx: inngest.Context):
         QdrantStorage().upsert(ids, vecs, payloads)
         return RAGUpsertResult(ingested=len(chunks))
 
-    chunks_and_src = await ctx.step.run(step_id="load-and-chunk", run= lambda: _load(ctx), output_type=RAGChunkAndSrc)
-    ingested = await ctx.step.run(step_id="embed-and-upsert", run= lambda: _upsert(chunks_and_src), output_type=RAGUpsertResult)
+    chunks_and_src = await ctx.step.run(step_id="load-and-chunk", lambda: _load(ctx), output_type=RAGChunkAndSrc)
+    ingested = await ctx.step.run(step_id="embed-and-upsert", lambda: _upsert(chunks_and_src), output_type=RAGUpsertResult)
     return ingested.model_dump()
 
 @inngest_client.create_function(
@@ -61,7 +61,7 @@ async def rag_query_pdf_ai(ctx: inngest.Context):
     question = ctx.event.data["question"]
     top_k = int(ctx.event.data.get("top_k", 5))
 
-    found = await ctx.step.run(step_id="embed-and-search", run=lambda: _search(question, top_k), output_type=RAGSearchResult)
+    found = await ctx.step.run(step_id="embed-and-search", lambda: _search(question, top_k), output_type=RAGSearchResult)
 
     context_block = "\n\n".join(f"- {c}" for c in found.context)
     user_content = (
