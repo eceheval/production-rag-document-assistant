@@ -12,3 +12,6 @@ Thumbs.db
 
 # UV
 .uv/
+
+# Vector DB (Qdrant)
+qdrant_storage/
